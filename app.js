@@ -11,6 +11,15 @@ addTaskBtn.addEventListener("click", function () {
 	}
 
 	storedTask.push(task);
-
-	list.appendChild(listItem);
+	renderList();
+	task.value = "";
 });
+
+function renderList() {
+	list.innerHTML = "";
+	for (let i = 0; i < storedTask.length; i++) {
+		let listItem = document.createElement("li");
+		listItem.innerText = storedTask[i];
+		list.appendChild(listItem);
+	}
+}
