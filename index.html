@@ -9,8 +9,16 @@
 	<body>
 		<h1>Add a Task</h1>
 
+		<select id="categories">
+			<option value="urgent">Urgent</option>
+			<option value="important">Important</option>
+			<option value="casual">Casual</option>
+		</select>
+
 		<input type="text" id="task" />
 		<button id="addTaskBtn">Add Task</button>
+
+		<input type="date" id="calendar" name="trip-start" min="2025-01-01" />
 
 		<ul id="list"></ul>
 	</body>

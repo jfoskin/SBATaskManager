@@ -2,6 +2,7 @@ let storedTask = [];
 let addTaskBtn = document.getElementById("addTaskBtn");
 let task = document.getElementById("task");
 let list = document.getElementById("list");
+let category = document.getElementById("categories");
 
 addTaskBtn.addEventListener("click", function () {
 	task = task.value;
@@ -20,6 +21,7 @@ function renderList() {
 	for (let i = 0; i < storedTask.length; i++) {
 		let listItem = document.createElement("li");
 		listItem.innerText = storedTask[i];
+
 		list.appendChild(listItem);
 	}
 }
