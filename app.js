@@ -2,7 +2,7 @@ let storedTask = [];
 let addTaskBtn = document.getElementById("addTaskBtn");
 let task = document.getElementById("task");
 let list = document.getElementById("list");
-let category = document.getElementById("categories").value;
+let category = document.getElementById("categories");
 
 let taskDetails;
 
@@ -31,19 +31,24 @@ function renderList() {
 	}
 	let liItem = document.querySelectorAll("#list li");
 	liItem.forEach((item) => {
-		let span = document.createElement("span");
+		let label = document.createElement("label");
+		let div = document.createElement("div");
 		let checkbox = document.createElement("input");
 		checkbox.type = "checkbox";
+		checkbox.className = "checkbox";
+		label.innerText = "In Progress";
+
 		let theCal = new Date();
 		let theCat = document.createElement("p");
 		let deadline = document.createElement("p");
 
 		deadline.innerHTML = theCal;
-		theCat.innerHTML = category;
-		span.appendChild(checkbox);
+		theCat.innerHTML = category.value;
+		label.appendChild(checkbox);
+		div.appendChild(label);
 
-		span.appendChild(deadline);
-		span.appendChild(theCat);
-		item.appendChild(span);
+		div.appendChild(deadline);
+		div.appendChild(theCat);
+		item.appendChild(div);
 	});
 }
