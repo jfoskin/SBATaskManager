@@ -24,7 +24,7 @@ addTaskBtn.addEventListener("click", function (e) {
 		deadline: deadline.value,
 	});
 	renderList();
-
+	saveTasksToLocalStorage();
 	task.value = "";
 	deadline.value = "";
 });
@@ -37,8 +37,8 @@ function renderList() {
 	for (let i = 0; i < storedTask.length; i++) {
 		if (
 			selected === "all" ||
-			(selected === "completed" && storedTasks[i].completed) ||
-			(selected === "in-progress" && !storedTasks[i].completed)
+			(selected === "completed" && !storedTask[i].completed) ||
+			(selected === "in-progress" && storedTask[i].completed)
 		) {
 			let listItem = document.createElement("li");
 			let div = document.createElement("div");
@@ -55,9 +55,17 @@ function renderList() {
 			checkbox.className = "checkbox";
 			checkbox.checked = storedTask[i].completed;
 			checkbox.addEventListener("change", function () {
-				if (!storedTask[i].completed) {
-					storedTask[i].completed = true;
+				// Update the task's completion status based on checkbox state
+				storedTask[i].completed = this.checked;
+
+				// Save tasks to local storage after updating a task
+				saveTasksToLocalStorage();
+
+				// Update the label text accordingly
+				if (this.checked) {
 					label.innerText = "Completed";
+				} else {
+					label.innerText = "In Progress";
 				}
 			});
 
@@ -87,4 +95,9 @@ function renderList() {
 
 filtering.addEventListener("change", function () {
 	renderList();
+	saveTasksToLocalStorage();
 });
+
+function saveTasksToLocalStorage() {
+	localStorage.setItem("storedTask", JSON.stringify(storedTask));
+}
