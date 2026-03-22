@@ -36,9 +36,9 @@ function renderList() {
 
 	for (let i = 0; i < storedTask.length; i++) {
 		if (
-			selected === "all" ||
 			(selected === "completed" && !storedTask[i].completed) ||
-			(selected === "in-progress" && storedTask[i].completed)
+			(selected === "work" && storedTask[i].completed) ||
+			selected === "all"
 		) {
 			let listItem = document.createElement("li");
 			let div = document.createElement("div");
