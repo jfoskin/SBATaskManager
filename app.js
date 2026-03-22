@@ -25,6 +25,9 @@ addTaskBtn.addEventListener("click", function (e) {
 		deadline: deadline.value,
 	});
 	renderList();
+
+	saveTasksToLocalStorage();
+
 	task.value = "";
 	deadline.value = "";
 });
@@ -175,10 +178,14 @@ function renderList() {
 
 filtering.addEventListener("change", function () {
 	renderList();
-
+	saveTasksToLocalStorage();
 	// for (let i = 0; i < storedTask.length; i++) {
 	// 	if (filtering.value === "completed" && storedTask[i].completed === true) {
 	// 		console.log(storedTask[i]);
 	// 	}
 	// }
 });
+
+function saveTasksToLocalStorage() {
+	localStorage.setItem("storedTasks", JSON.stringify(storedTasks));
+}
