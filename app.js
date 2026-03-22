@@ -30,57 +30,155 @@ addTaskBtn.addEventListener("click", function (e) {
 });
 
 function renderList() {
+	let selected = filtering.value;
+
 	list.innerHTML = "";
 
 	for (let i = 0; i < storedTask.length; i++) {
-		let listItem = document.createElement("li");
-		let div = document.createElement("div");
+		if (
+			selected === "all" ||
+			(selected === "completed" && storedTasks[i].completed) ||
+			(selected === "in-progress" && !storedTasks[i].completed)
+		) {
+			let listItem = document.createElement("li");
+			let div = document.createElement("div");
 
-		listItem.innerText = storedTask[i].taskValue;
+			listItem.innerText = storedTask[i].taskValue;
 
-		list.appendChild(listItem);
+			list.appendChild(listItem);
 
-		let label = document.createElement("label");
-		label.innerText = "In Progress";
+			let label = document.createElement("label");
+			label.innerText = "In Progress";
 
-		let checkbox = document.createElement("input");
-		checkbox.type = "checkbox";
-		checkbox.className = "checkbox";
-		checkbox.checked = storedTask[i].completed;
-		checkbox.addEventListener("change", function () {
-			if (!storedTask[i].completed) {
-				storedTask[i].completed = true;
-				label.innerText = "Completed";
+			let checkbox = document.createElement("input");
+			checkbox.type = "checkbox";
+			checkbox.className = "checkbox";
+			checkbox.checked = storedTask[i].completed;
+			checkbox.addEventListener("change", function () {
+				if (!storedTask[i].completed) {
+					storedTask[i].completed = true;
+					label.innerText = "Completed";
+				}
+			});
+
+			let theCat = document.createElement("p");
+			let theDeadline = document.createElement("p");
+
+			theDeadline.innerText = storedTask[i].deadline;
+			theCat.innerHTML = storedTask[i].category;
+
+			let dateChecker = new Date().getTime();
+			if (deadline.value.valueAsNumber < dateChecker) {
+				{
+					let overdue = document.createElement("p");
+					overdue.innerText = "OVERDUE";
+					div.appendChild(overdue);
+				}
 			}
-		});
 
-		let theCat = document.createElement("p");
-		let theDeadline = document.createElement("p");
-
-		theDeadline.innerText = storedTask[i].deadline;
-		theCat.innerHTML = storedTask[i].category;
-
-		let dateChecker = new Date().getTime();
-		if (deadline.value.valueAsNumber < dateChecker) {
-			{
-				let overdue = document.createElement("p");
-				overdue.innerText = "OVERDUE";
-				div.appendChild(overdue);
-			}
+			label.appendChild(checkbox);
+			div.appendChild(label);
+			div.appendChild(theDeadline);
+			div.appendChild(theCat);
+			listItem.appendChild(div);
+			console.log(storedTask);
 		}
+		//  else if (selected === "completed" && !storedTask[i].completed) {
+		// 	let listItem = document.createElement("li");
+		// 	let div = document.createElement("div");
 
-		label.appendChild(checkbox);
-		div.appendChild(label);
-		div.appendChild(theDeadline);
-		div.appendChild(theCat);
-		listItem.appendChild(div);
-		console.log(storedTask);
+		// 	listItem.innerText = storedTask[i].taskValue;
+
+		// 	list.appendChild(listItem);
+
+		// 	let label = document.createElement("label");
+		// 	label.innerText = "In Progress";
+
+		// 	let checkbox = document.createElement("input");
+		// 	checkbox.type = "checkbox";
+		// 	checkbox.className = "checkbox";
+		// 	checkbox.checked = storedTask[i].completed;
+		// 	checkbox.addEventListener("change", function () {
+		// 		if (!storedTask[i].completed) {
+		// 			storedTask[i].completed = true;
+		// 			label.innerText = "Completed";
+		// 		}
+		// 	});
+
+		// 	let theCat = document.createElement("p");
+		// 	let theDeadline = document.createElement("p");
+
+		// 	theDeadline.innerText = storedTask[i].deadline;
+		// 	theCat.innerHTML = storedTask[i].category;
+
+		// 	let dateChecker = new Date().getTime();
+		// 	if (deadline.value.valueAsNumber < dateChecker) {
+		// 		{
+		// 			let overdue = document.createElement("p");
+		// 			overdue.innerText = "OVERDUE";
+		// 			div.appendChild(overdue);
+		// 		}
+		// 	}
+
+		// 	label.appendChild(checkbox);
+		// 	div.appendChild(label);
+		// 	div.appendChild(theDeadline);
+		// 	div.appendChild(theCat);
+		// 	listItem.appendChild(div);
+		// 	console.log(storedTask);
+		// } else {
+		// 	let listItem = document.createElement("li");
+		// 	let div = document.createElement("div");
+
+		// 	listItem.innerText = storedTask[i].taskValue;
+
+		// 	list.appendChild(listItem);
+
+		// 	let label = document.createElement("label");
+		// 	label.innerText = "In Progress";
+
+		// 	let checkbox = document.createElement("input");
+		// 	checkbox.type = "checkbox";
+		// 	checkbox.className = "checkbox";
+		// 	checkbox.checked = storedTask[i].completed;
+		// 	checkbox.addEventListener("change", function () {
+		// 		if (!storedTask[i].completed) {
+		// 			storedTask[i].completed = true;
+		// 			label.innerText = "Completed";
+		// 		}
+		// 	});
+
+		// 	let theCat = document.createElement("p");
+		// 	let theDeadline = document.createElement("p");
+
+		// 	theDeadline.innerText = storedTask[i].deadline;
+		// 	theCat.innerHTML = storedTask[i].category;
+
+		// 	let dateChecker = new Date().getTime();
+		// 	if (deadline.value.valueAsNumber < dateChecker) {
+		// 		{
+		// 			let overdue = document.createElement("p");
+		// 			overdue.innerText = "OVERDUE";
+		// 			div.appendChild(overdue);
+		// 		}
+		// 	}
+
+		// 	label.appendChild(checkbox);
+		// 	div.appendChild(label);
+		// 	div.appendChild(theDeadline);
+		// 	div.appendChild(theCat);
+		// 	listItem.appendChild(div);
+		// 	console.log(storedTask);
+		// }
 	}
 }
 
 filtering.addEventListener("change", function () {
-	for (let i = 0; i < storedTask.length; i++) {
-		if (filtering.value === "completed" && storedTask[i].completed === true) {
-			console.log(storedTask[i]);
-		}
+	renderList();
+
+	// for (let i = 0; i < storedTask.length; i++) {
+	// 	if (filtering.value === "completed" && storedTask[i].completed === true) {
+	// 		console.log(storedTask[i]);
+	// 	}
+	// }
 });
